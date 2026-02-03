@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: pink;
+        overflow: hidden;
+    }
+
+    .hearts {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255,0,80,0.6);
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        z-index: 10;
+        width: 85%;
+        max-width: 320px;
+    }
+
+    .popup h2 {
+        margin-bottom: 15px;
+        color: #ff3366;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .yes { background: #ff66a3; color: white; }
+    .no { background: #ddd; }
+
+    .panda {
+        font-size: 90px;
+    }
+
+    .signature {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #555;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="popup" id="popup">
+    <h2>Are you a girl? 💖</h2>
+    <button class="btn yes" onclick="girlYes()">Yes</button>
+    <button class="btn no" onclick="girlNo()">No</button>
+</div>
+
+<script>
+    function girlNo() {
+        document.getElementById("popup").innerHTML = `
+            <h2>Are you a girl? 😤</h2>
+            <button class="btn yes" onclick="girlYes()">Yes</button>
+            <button class="btn no" onclick="girlNo()">No</button>
+        `;
+    }
+
+    function girlYes() {
+        document.getElementById("popup").innerHTML = `
+            <h2>Are you single? 😏</h2>
+            <button class="btn yes" onclick="singleYes()">Yes</button>
+            <button class="btn no" onclick="singleNo()">No</button>
+        `;
+    }
+
+    function singleYes() {
+        document.getElementById("popup").innerHTML = `
+            <h2>CHEATER 😤💔</h2>
+            <button class="btn yes" onclick="girlYes()">Oops 😳</button>
+        `;
+    }
+
+    function singleNo() {
+        document.getElementById("popup").innerHTML = `
+            <h2>Wow Kristy 🥹💖<br>Your boyfriend has proposed you for Valentine!</h2>
+            <p>Will you accept this?</p>
+            <button class="btn yes" onclick="finalYes()">Yes</button>
+            <button class="btn no" onclick="finalNo()">No</button>
+        `;
+    }
+
+    function finalNo() {
+        document.getElementById("popup").innerHTML = `
+            <h2>Please please please 🥺💗</h2>
+            <button class="btn yes" onclick="singleNo()">Okay fine 😌</button>
+        `;
+    }
+
+    function finalYes() {
+        document.getElementById("popup").innerHTML = `
+            <div class="panda">🐼🌹</div>
+            <h2>I love you Kristy 💖</h2>
+            <p>Will you be my Valentine? 💘</p>
+            <div class="signature">— Kunal Jain 💕</div>
+        `;
+    }
+
+    // Floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.getElementById("hearts").appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+</script>
+
+</body>
+</html>
